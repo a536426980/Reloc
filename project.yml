@@ -40,9 +40,9 @@ targets:
     info:
       path: Reloc/Info.plist
       properties:
-        CFBundleDisplayName: Reloc
+        CFBundleDisplayName: 懒懒定位
         CFBundleShortVersionString: "1.0.7"
-        CFBundleVersion: "8"
+        CFBundleVersion: "9"
         LSRequiresIPhoneOS: true
         LSSupportsOpeningDocumentsInPlace: false
         UIFileSharingEnabled: false

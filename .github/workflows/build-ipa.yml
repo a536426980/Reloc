@@ -1,0 +1,76 @@
+name: Build unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - codex/build-ipa
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Prepare MFi resources
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 2 \
+            -o "$RUNNER_TEMP/base.ipa" \
+            "https://github.com/gag0723/Reloc/releases/download/v1.0.7/Reloc-1.0.7.ipa"
+          unzip -p "$RUNNER_TEMP/base.ipa" \
+            "Payload/Reloc.app/MFi/certificate.p7b" \
+            > Reloc/Resources/MFi/certificate.p7b
+          unzip -p "$RUNNER_TEMP/base.ipa" \
+            "Payload/Reloc.app/MFi/identity.pk8" \
+            > Reloc/Resources/MFi/identity.pk8
+          test -s Reloc/Resources/MFi/certificate.p7b
+          test -s Reloc/Resources/MFi/identity.pk8
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build unsigned app
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project Reloc.xcodeproj \
+            -scheme Reloc \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
+
+      - name: Package IPA
+        run: |
+          set -euo pipefail
+          rm -rf build/Payload
+          mkdir -p build/Payload
+          ditto \
+            build/DerivedData/Build/Products/Release-iphoneos/Reloc.app \
+            "build/Payload/懒懒定位.app"
+          (
+            cd build
+            zip -qr "懒懒定位.ipa" Payload
+          )
+          unzip -l "build/懒懒定位.ipa" | head -30
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: lazy-location-ipa
+          path: build/懒懒定位.ipa
+          if-no-files-found: error
+          retention-days: 1

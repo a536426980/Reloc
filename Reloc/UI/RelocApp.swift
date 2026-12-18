@@ -32,6 +32,8 @@ struct RelocApp: App {
 struct ContentView: View {
     @ObservedObject var viewModel: RelocViewModel
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage("lazyLocation.userNotice.accepted.v1") private var hasAcceptedUserNotice = false
+    @State private var isShowingUserNotice = false
 
     var body: some View {
         TabView(selection: $viewModel.selectedTab) {
@@ -52,9 +54,18 @@ struct ContentView: View {
                     Label(L10n.tr("tab.logs"), systemImage: "waveform.path.ecg")
                 }
                 .tag(2)
+
+            MyPageView()
+                .tabItem {
+                    Label("我的", systemImage: "person.crop.circle.fill")
+                }
+                .tag(3)
         }
         .onAppear {
             viewModel.processPendingInboxFiles()
+            if !hasAcceptedUserNotice {
+                isShowingUserNotice = true
+            }
         }
         .relocOnChange(of: scenePhase) { phase in
             if phase == .active {
@@ -70,6 +81,13 @@ struct ContentView: View {
             }
         } message: {
             Text(viewModel.alertMessage ?? "")
+        }
+        .fullScreenCover(isPresented: $isShowingUserNotice) {
+            UserNoticeConsentView {
+                hasAcceptedUserNotice = true
+                isShowingUserNotice = false
+            }
+            .interactiveDismissDisabled()
         }
     }
 }
