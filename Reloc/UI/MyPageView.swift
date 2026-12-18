@@ -2,10 +2,11 @@ import SwiftUI
 
 struct MyPageView: View {
     @State private var isShowingUserNotice = false
+    @State private var isShowingUsageTutorial = false
 
     private var versionText: String {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.7"
-        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "8"
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "10"
         return "\(version)（\(build)）"
     }
 
@@ -38,6 +39,36 @@ struct MyPageView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
 
                     VStack(spacing: 0) {
+                        Button {
+                            RelocTheme.hapticLight()
+                            isShowingUsageTutorial = true
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "book.fill")
+                                    .font(.system(size: 18, weight: .semibold))
+                                    .foregroundStyle(LazyLocationPalette.blue)
+                                    .frame(width: 28)
+
+                                Text("使用教程")
+                                    .font(.system(size: 17))
+                                    .foregroundStyle(LazyLocationPalette.text)
+
+                                Spacer()
+
+                                Image(systemName: "chevron.forward")
+                                    .font(.system(size: 13, weight: .semibold))
+                                    .foregroundStyle(LazyLocationPalette.secondaryText)
+                            }
+                            .padding(.horizontal, 18)
+                            .frame(height: 58)
+                        }
+                        .buttonStyle(.plain)
+
+                        Rectangle()
+                            .fill(Color.black.opacity(0.07))
+                            .frame(height: 1)
+                            .padding(.leading, 58)
+
                         Button {
                             RelocTheme.hapticLight()
                             isShowingUserNotice = true
@@ -103,6 +134,9 @@ struct MyPageView: View {
             .navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $isShowingUserNotice) {
                 UserNoticeReadOnlyView()
+            }
+            .sheet(isPresented: $isShowingUsageTutorial) {
+                UsageTutorialView()
             }
         }
     }
