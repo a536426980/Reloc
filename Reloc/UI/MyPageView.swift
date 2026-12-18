@@ -1,8 +1,14 @@
 import SwiftUI
 
 struct MyPageView: View {
-    @State private var isShowingUserNotice = false
-    @State private var isShowingUsageTutorial = false
+    private enum ActiveSheet: String, Identifiable {
+        case userNotice
+        case usageTutorial
+
+        var id: String { rawValue }
+    }
+
+    @State private var activeSheet: ActiveSheet?
 
     private let versionText = "1.0"
 
@@ -37,7 +43,7 @@ struct MyPageView: View {
                     VStack(spacing: 0) {
                         Button {
                             RelocTheme.hapticLight()
-                            isShowingUsageTutorial = true
+                            activeSheet = .usageTutorial
                         } label: {
                             HStack(spacing: 12) {
                                 Image(systemName: "book.fill")
@@ -67,7 +73,7 @@ struct MyPageView: View {
 
                         Button {
                             RelocTheme.hapticLight()
-                            isShowingUserNotice = true
+                            activeSheet = .userNotice
                         } label: {
                             HStack(spacing: 12) {
                                 Image(systemName: "doc.text.fill")
@@ -128,11 +134,13 @@ struct MyPageView: View {
             .background(Color.white.ignoresSafeArea())
             .navigationTitle("我的")
             .navigationBarTitleDisplayMode(.inline)
-            .sheet(isPresented: $isShowingUserNotice) {
-                UserNoticeReadOnlyView()
-            }
-            .sheet(isPresented: $isShowingUsageTutorial) {
-                UsageTutorialView()
+            .sheet(item: $activeSheet) { sheet in
+                switch sheet {
+                case .userNotice:
+                    UserNoticeReadOnlyView()
+                case .usageTutorial:
+                    UsageTutorialView()
+                }
             }
         }
     }
