@@ -4,11 +4,7 @@ struct MyPageView: View {
     @State private var isShowingUserNotice = false
     @State private var isShowingUsageTutorial = false
 
-    private var versionText: String {
-        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.7"
-        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "10"
-        return "\(version)（\(build)）"
-    }
+    private let versionText = "1.0"
 
     var body: some View {
         NavigationStack {

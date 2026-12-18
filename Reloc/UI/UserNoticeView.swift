@@ -17,7 +17,7 @@ private struct UserNoticeItem: Identifiable {
 private let userNoticeItems = [
     UserNoticeItem(
         number: "1.",
-        text: "本服务仅供合法用途，请遵守所在地法律法规。"
+        text: "本服务由懒羊 二次打包 仅供合法用途，请遵守所在地法律法规。"
     ),
     UserNoticeItem(
         number: "2.",
