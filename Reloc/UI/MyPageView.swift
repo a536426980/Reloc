@@ -25,7 +25,7 @@ struct MyPageView: View {
                             .font(.system(size: 24, weight: .bold))
                             .foregroundStyle(LazyLocationPalette.text)
 
-                        Text("简洁、稳定的定位工具")
+                        Text("懒羊部落")
                             .font(.system(size: 14))
                             .foregroundStyle(LazyLocationPalette.secondaryText)
                     }
