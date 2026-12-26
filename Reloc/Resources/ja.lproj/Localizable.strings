@@ -288,7 +288,7 @@
 "logs.telemetry.hint" = "上の「計測開始」をタップすると、iOSのsourceInformationフラグをリアルタイムで確認できます。";
 
 /* PiP Location Refresh Guide */
-"pip.header" = "Reloc · 位置情報更新";
+"pip.header" = "lany · 位置情報更新";
 "pip.step_badge" = "手順 %d/3 · 監視中";
 "pip.preparing.headline" = "位置情報の更新を準備中…";
 "pip.preparing.subtitle" = "ガイドに沿って位置情報サービスを切り替えてください";

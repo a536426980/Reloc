@@ -288,7 +288,7 @@
 "logs.telemetry.hint" = "오른쪽 상단의 '측정 시작'을 눌러 iOS sourceInformation 플래그를 실시간으로 확인하세요.";
 
 /* PiP 위치 새로고침 안내 */
-"pip.header" = "Reloc · 위치 새로고침";
+"pip.header" = "lany · 위치 새로고침";
 "pip.step_badge" = "단계 %d/3 · 실시간";
 "pip.preparing.headline" = "위치 새로고침 준비 중…";
 "pip.preparing.subtitle" = "플로팅 안내에 따라 위치 서비스를 껐다 켜주세요";

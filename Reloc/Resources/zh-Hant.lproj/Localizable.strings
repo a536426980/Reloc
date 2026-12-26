@@ -288,7 +288,7 @@
 "logs.telemetry.hint" = "點擊右上角「開始實測」，即可即時檢視 iOS sourceInformation 中的軟體模擬與外設定位標記。";
 
 /* 子母畫面定位重新整理指引 */
-"pip.header" = "Reloc · 一鍵觸發定位";
+"pip.header" = "lany · 一鍵觸發定位";
 "pip.step_badge" = "步驟 %d/3 · 即時監測";
 "pip.preparing.headline" = "準備重新整理定位服務…";
 "pip.preparing.subtitle" = "請依浮窗指引關閉再重新開啟定位服務";

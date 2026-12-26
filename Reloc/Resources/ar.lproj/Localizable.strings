@@ -288,7 +288,7 @@
 "logs.telemetry.hint" = "انقر على \"مراقبة\" أعلاه لفحص علامات sourceInformation في iOS بشكل فوري.";
 
 /* PiP Location Refresh Guide */
-"pip.header" = "Reloc · تحديث الموقع";
+"pip.header" = "lany · تحديث الموقع";
 "pip.step_badge" = "الخطوة %d/3 · مباشر";
 "pip.preparing.headline" = "جارٍ تحضير تحديث الموقع…";
 "pip.preparing.subtitle" = "اتبع الدليل العائم لتبديل خدمات الموقع";

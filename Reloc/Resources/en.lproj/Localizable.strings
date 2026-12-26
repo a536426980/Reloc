@@ -288,7 +288,7 @@
 "logs.telemetry.hint" = "Tap \"Monitor\" above to inspect iOS sourceInformation flags in real time.";
 
 /* PiP Location Refresh Guide */
-"pip.header" = "Reloc · Location Refresh";
+"pip.header" = "lany · Location Refresh";
 "pip.step_badge" = "Step %d/3 · Live";
 "pip.preparing.headline" = "Preparing Location Refresh…";
 "pip.preparing.subtitle" = "Follow the floating guide to toggle Location Services";
