@@ -10,7 +10,7 @@ struct MyPageView: View {
 
     @State private var activeSheet: ActiveSheet?
 
-    private let versionText = "1.07"
+    private let versionText = "1.0.1"
 
     var body: some View {
         NavigationStack {
